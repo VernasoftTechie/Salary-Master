@@ -1,0 +1,9 @@
+@EndUserText.label: 'HR Employee Salary Master - UI Service'
+define service ZUI_HR_SALMST_O4 {
+  expose ZC_HR_SALMST_EMP as EmployeeSalary;
+  expose ZC_HR_SALMST_WAGE as WageBreakdown;
+  expose ZC_HR_SALMST_TL as SalaryTimeline;
+  expose ZC_HR_SALMST_PYH as PayrollHistory;
+  expose ZI_HR_SALMST_VH_BUKRS as CompanyCodeVH;
+  expose ZI_HR_SALMST_VH_ABKRS as PayrollAreaVH;
+}

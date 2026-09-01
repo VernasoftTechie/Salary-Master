@@ -1,0 +1,106 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Employee Salary',
+    typeNamePlural: 'Employee Salaries',
+    title: { type: #STANDARD, value: 'employeeName' },
+    description: { type: #STANDARD, value: 'pernr' }
+  },
+  presentationVariant: [ { sortOrder: [ { by: 'pernr', direction: #ASC } ] } ]
+}
+annotate entity ZC_HR_SALMST_EMP with
+{
+  @UI.facet: [
+    { id: 'NetHeader', purpose: #HEADER, type: #DATAPOINT_REFERENCE, targetQualifier: 'NetSalary', position: 10 },
+    { id: 'CtcHeader', purpose: #HEADER, type: #DATAPOINT_REFERENCE, targetQualifier: 'AnnualCtc', position: 20 },
+    { id: 'General',    purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'General Information', position: 10 },
+    { id: 'Summary',    purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,      label: 'Salary Summary',      targetQualifier: 'Summary', position: 20 },
+    { id: 'Earnings',   purpose: #STANDARD, type: #LINEITEM_REFERENCE,        label: 'Earnings & Deductions', targetElement: '_WageType',       position: 30 },
+    { id: 'Timeline',   purpose: #STANDARD, type: #LINEITEM_REFERENCE,        label: 'Salary Timeline',       targetElement: '_Timeline',       position: 40 },
+    { id: 'PayHistory', purpose: #STANDARD, type: #LINEITEM_REFERENCE,        label: 'Payroll History',       targetElement: '_PayrollHistory', position: 50 }
+  ]
+
+  @UI.lineItem:      [ { position: 10, importance: #HIGH } ]
+  @UI.identification: [ { position: 10 } ]
+  pernr;
+
+  @UI.lineItem:      [ { position: 20, importance: #HIGH } ]
+  @UI.identification: [ { position: 20 } ]
+  employeeName;
+
+  @UI.lineItem:      [ { position: 30, importance: #HIGH } ]
+  @UI.identification: [ { position: 30 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZI_HR_SALMST_VH_BUKRS', element: 'companyCode' } } ]
+  companyCode;
+
+  @UI.identification: [ { position: 31 } ]
+  companyCodeName;
+
+  @UI.lineItem:      [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZI_HR_SALMST_VH_ABKRS', element: 'payrollArea' } } ]
+  payrollArea;
+
+  @UI.identification: [ { position: 41 } ]
+  payrollAreaName;
+
+  @UI.identification: [ { position: 50 } ]
+  costCenter;
+
+  @UI.identification: [ { position: 60 } ]
+  orgUnit;
+
+  @UI.identification: [ { position: 61 } ]
+  orgUnitName;
+
+  @UI.lineItem:      [ { position: 50 } ]
+  @UI.identification: [ { position: 70 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  employmentStatusText;
+
+  @UI.selectionField: [ { position: 40 } ]
+  keyDate;
+
+  @UI.lineItem:       [ { position: 60, importance: #HIGH } ]
+  @UI.fieldGroup:     [ { qualifier: 'Summary', position: 10 } ]
+  basicPay;
+
+  @UI.fieldGroup:     [ { qualifier: 'Summary', position: 20 } ]
+  totalAllowances;
+
+  @UI.lineItem:       [ { position: 70 } ]
+  @UI.fieldGroup:     [ { qualifier: 'Summary', position: 30 } ]
+  totalDeductions;
+
+  @UI.fieldGroup:     [ { qualifier: 'Summary', position: 40 } ]
+  totalEmployerContribution;
+
+  @UI.fieldGroup:     [ { qualifier: 'Summary', position: 50 } ]
+  grossSalary;
+
+  @UI.lineItem:       [ { position: 80, importance: #HIGH } ]
+  @UI.fieldGroup:     [ { qualifier: 'Summary', position: 60 } ]
+  @UI.dataPoint:      { title: 'Net Salary', qualifier: 'NetSalary' }
+  netSalary;
+
+  @UI.lineItem:       [ { position: 90, importance: #HIGH } ]
+  @UI.fieldGroup:     [ { qualifier: 'Summary', position: 70 } ]
+  @UI.dataPoint:      { title: 'Annual CTC', qualifier: 'AnnualCtc' }
+  annualCtc;
+
+  @UI.identification: [ { position: 80 } ]
+  currency;
+
+  @UI.lineItem:       [ { position: 100 } ]
+  @UI.identification: [ { position: 90 } ]
+  payrollPeriod;
+
+  @UI.identification: [ { position: 100 } ]
+  payDate;
+
+  @UI.identification: [ { position: 110 } ]
+  hasPayrollResult;
+}
