@@ -59,6 +59,12 @@ last-12-months one-time total from `enrich_payroll` into `calculate_ctc`.
 `molga_for_pernr` falls back to `'99'`. Confirm the productive country
 grouping(s) resolve via `PA0001-WERKS → T500P-MOLGA → T500L-RELID`.
 
+## 5b. RAP request accessor component names
+
+`ZCL_HR_SALMST_QUERY=>finalize` reads `io_request->get_sort_elements( )` and
+uses component `element_name`. Some releases name it `name`. If the class does
+not compile, adjust that one `APPEND VALUE #( name = ... )` line.
+
 ## 6. RAP query test double API
 
 `ZCL_HR_SALMST_QUERY` test class uses
