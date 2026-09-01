@@ -13,7 +13,7 @@ Built to the **Vernasoft ABAP & RAP Engineering Rulebook v1.0**.
 | Platform | SAP S/4HANA on-premise, ABAP, RAP, CDS, Fiori Elements |
 | RAP pattern | Unmanaged **query** — CDS custom entity + `IF_RAP_QUERY_PROVIDER` |
 | OData | V4, service binding `ZUI_HR_SALMST_O4` (binding only; FLP wired customer-side) |
-| Package | `Z001` (assigned in abapGit on pull — no `package.devc.xml` shipped) |
+| Package | `ZHR_UTIL` (assigned in abapGit on pull — no `package.devc.xml` shipped) |
 | Authorization | Company code — object `ZHR_SALMST` (`ACTVT` + `BUKRS`) |
 | Phase 1 scope | List Report · Object Page · search · smart filters · salary timeline · payroll history · executable report (ALV / `.xlsx` / background job) |
 | Deferred | PDF salary statement · salary comparison · increment history · analytics dashboard |

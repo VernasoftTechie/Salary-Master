@@ -14,7 +14,10 @@ No `package.devc.xml` is shipped — **you assign the package on pull**.
 ## Pull procedure
 
 1. abapGit → *New Online* → URL `https://github.com/VernasoftTechie/Salary-Master.git`.
-2. Package: **`Z001`** (existing). Folder logic: **PREFIX**.
+2. Package: **`ZHR_UTIL`** — **every** object in `/src/` (message class, domain +
+   data element, interfaces, classes, custom entities, projections, metadata
+   extension, value helps, service definition + binding, program) is assigned to
+   this one package. Folder logic: **PREFIX**.
 3. Pull. abapGit will report missing DDIC/Basis prerequisites — create these
    **first**, then pull again:
    * Message class `ZMSG_HR_SALMST` — comes from the repo (`zmsg_hr_salmst.msag.xml`).
@@ -38,7 +41,7 @@ No `package.devc.xml` is shipped — **you assign the package on pull**.
 
 ## Post-deploy checklist
 
-- [ ] ATC run over the `Z001` object set — clean
+- [ ] ATC run over the `ZHR_UTIL` object set — clean
 - [ ] `ZCL_HR_SALMST_CTC` / `ZCL_HR_SALMST_QUERY` unit tests green
 - [ ] Service binding `ZUI_HR_SALMST_O4` published; `/IWFND/MAINT_SERVICE` not
       needed (V4 local)

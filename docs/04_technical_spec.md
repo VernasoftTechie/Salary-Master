@@ -18,7 +18,7 @@
 | Authorization object (customer-created, SU21) | `ZHR_SALMST` |
 | BAL log object (customer-created, SLG0) | `ZHR_SALMST` |
 
-Package: **`Z001`** (assigned in abapGit on pull; no `package.devc.xml` shipped).
+Package: **`ZHR_UTIL`** (assigned in abapGit on pull; no `package.devc.xml` shipped).
 
 ## 2. Standard sources read
 

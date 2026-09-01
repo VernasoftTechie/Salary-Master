@@ -26,7 +26,7 @@ Managers, the Payroll team and Finance. Phase 1 delivers:
 | D3 | **OData V4**, service **binding only** (`ZUI_HR_SALMST_O4`). FLP tile / IAM app is wired up by the customer. |
 | D4 | Authorization = **company code only**, object `ZHR_SALMST` (`ACTVT` + `BUKRS`). Enforced imperatively in `ZCL_HR_SALMST_QUERY` / `ZCL_HR_SALMST_AUTH` (DCL does not apply to custom-entity query providers). |
 | D5 | Payroll **is** run productively — payroll clusters contain data. |
-| D6 | Package `Z001` (assigned by the customer in abapGit on pull — this repo ships **no** `package.devc.xml`). |
+| D6 | Package `ZHR_UTIL` (assigned by the customer in abapGit on pull — this repo ships **no** `package.devc.xml`). |
 | D7 | Object stem `HR_SALMST`. Message class `ZMSG_HR_SALMST`, exception `ZCX_HR_SALMST`, BAL log object `ZHR_SALMST`. |
 | D8 | Solution is **self-contained** — own SALV, own `.xlsx`, own `AUTHORITY-CHECK`, own BAL wrapper. No dependency on `ZCL_ABAP_UTIL`. |
 

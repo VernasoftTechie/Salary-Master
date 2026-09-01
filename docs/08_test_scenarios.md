@@ -53,6 +53,6 @@
 ## C. Regression checklist after any change to `ZCL_HR_SALMST_DATA_SOURCE`
 
 - [ ] `ltcl_ctc` + `ltcl_query` green
-- [ ] ATC clean (`ZMSG_HR_SALMST` / `Z001` object set)
+- [ ] ATC clean (`ZMSG_HR_SALMST` / `ZHR_UTIL` object set)
 - [ ] B1, B5, B7, B10 re-run
 - [ ] SLG1 log still written

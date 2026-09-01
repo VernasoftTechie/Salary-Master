@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-1. abapGit pull of this repo into package **`Z001`** (all objects assigned to `Z001`).
+1. abapGit pull of this repo into package **`ZHR_UTIL`** (all objects assigned to `ZHR_UTIL`).
 2. SU21: authorization object `ZHR_SALMST` created (`docs/06_security.md`).
 3. SLG0: log object `ZHR_SALMST` created.
 4. Current user's role contains `ZHR_SALMST` with `ACTVT 03`/`16` and the demo
